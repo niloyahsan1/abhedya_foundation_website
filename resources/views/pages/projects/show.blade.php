@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $project->display_title . ' | ' . __('Abhedya Foundation'))
+@section('title', $project->display_title . ' | ' . \App\Models\SiteSetting::get('site_name', 'Abhedya Foundation'))
 @section('meta_description', Str::limit(strip_tags($project->display_summary ?: $project->display_description), 160))
 
 @section('content')
@@ -79,10 +79,10 @@
                             <span class="text-xs font-bold text-[#2375b8] uppercase">{{ $rel->status === 'completed' ? __('Completed') : ($rel->status === 'ongoing' ? __('Ongoing') : __('Planned')) }}</span>
                             <h3 class="text-lg font-bold text-slate-900 mt-2 mb-2">
                                 <a href="{{ route('projects.show', $rel->slug) }}" class="hover:text-[#2375b8] transition">
-                                    {{ __($rel->title) }}
+                                    {{ $rel->display_title }}
                                 </a>
                             </h3>
-                            <p class="text-xs text-slate-600 line-clamp-2">{{ __($rel->summary) }}</p>
+                            <p class="text-xs text-slate-600 line-clamp-2">{{ $rel->display_summary }}</p>
                         </div>
                     @endforeach
                 </div>

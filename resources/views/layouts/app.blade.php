@@ -1,3 +1,10 @@
+@php
+    $siteName = \App\Models\SiteSetting::get('site_name', 'Abhedya Foundation');
+    $siteNameParts = preg_split('/\s+/', trim($siteName), 2);
+    $siteNamePrimary = $siteNameParts[0] ?? $siteName;
+    $siteNameSecondary = $siteNameParts[1] ?? '';
+    $footerAbout = \App\Models\SiteSetting::get('footer_about', 'A non-profit foundation dedicated to education, healthcare, disaster response, and community resilience in Bangladesh. Building long-term human dignity through sustainable action.');
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -5,7 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Abhedya Foundation | Humanitarian Relief & Community Development')</title>
+    <title>@yield('title', $siteName . ' | Humanitarian Relief & Community Development')</title>
     <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/favicon-32x32.png') }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('images/favicon-16x16.png') }}">
@@ -15,10 +22,10 @@
 
     <!-- Open Graph / Meta -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="@yield('title', 'Abhedya Foundation | Non-Profit Organisation')">
+    <meta property="og:title" content="@yield('title', $siteName . ' | Non-Profit Organisation')">
     <meta property="og:description" content="@yield('meta_description', 'Dedicated to education, healthcare, disaster relief, and community development.')">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:site_name" content="Abhedya Foundation">
+    <meta property="og:site_name" content="{{ $siteName }}">
     @hasSection('og_image')
         <meta property="og:image" content="@yield('og_image')">
     @endif
@@ -54,10 +61,12 @@
             <div class="flex items-center justify-between h-18 sm:h-20 gap-2 xl:gap-4 flex-nowrap">
                 <!-- Brand Logo -->
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-                    <img src="{{ asset('images/website_logo.png') }}" alt="Abhedya Foundation Logo" class="h-9 sm:h-11 w-auto object-contain group-hover:scale-105 transition" />
+                    <img src="{{ asset('images/website_logo.png') }}" alt="{{ $siteName }} Logo" class="h-9 sm:h-11 w-auto object-contain group-hover:scale-105 transition" />
                     <div>
-                        <span class="text-base sm:text-xl font-bold text-slate-900 tracking-tight block leading-tight">{{ __('ABHEDYA') }}</span>
-                        <span class="text-xs sm:text-sm font-semibold text-[#1771bf] tracking-wide uppercase block leading-tight">{{ __('Foundation') }}</span>
+                        <span class="text-base sm:text-xl font-bold text-slate-900 tracking-tight uppercase block leading-tight">{{ $siteNamePrimary }}</span>
+                        @if($siteNameSecondary !== '')
+                            <span class="text-xs sm:text-sm font-semibold text-[#1771bf] tracking-wide uppercase block leading-tight">{{ $siteNameSecondary }}</span>
+                        @endif
                     </div>
                 </a>
 
@@ -255,11 +264,11 @@
                 <!-- Col 1: About & Identity -->
                 <div class="lg:col-span-2 space-y-4">
                     <div class="flex items-center gap-3">
-                        <img src="{{ asset('images/footer.png') }}" alt="Abhedya Foundation Logo" class="h-16 w-auto object-contain" />
-                        <span class="text-xl font-bold text-white tracking-tight">{{ __('ABHEDYA FOUNDATION') }}</span>
+                        <img src="{{ asset('images/footer.png') }}" alt="{{ $siteName }} Logo" class="h-16 w-auto object-contain" />
+                        <span class="text-xl font-bold text-white tracking-tight uppercase">{{ $siteName }}</span>
                     </div>
                     <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
-                        {{ __('A non-profit foundation dedicated to education, healthcare, disaster response, and community resilience in Bangladesh. Building long-term human dignity through sustainable action.') }}
+                        {{ $footerAbout }}
                     </p>
                     <div class="flex items-center gap-3 pt-2">
                         @if(\App\Models\SiteSetting::get('social_facebook'))
@@ -319,7 +328,7 @@
                     <ul class="space-y-3 text-sm text-slate-400">
                         <li class="flex items-start gap-2">
                             <svg class="w-4 h-4 text-[#2375b8] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
-                            <span>{{ __(\App\Models\SiteSetting::get('contact_address', 'House 1, Road 3, Block C, Section 10, Mirpur, Dhaka-1216, Bangladesh')) }}</span>
+                            <span>{{ \App\Models\SiteSetting::get('contact_address', 'House 1, Road 3, Block C, Section 10, Mirpur, Dhaka-1216, Bangladesh') }}</span>
                         </li>
                         <li class="flex items-center gap-2">
                             <svg class="w-4 h-4 text-[#2375b8] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
@@ -335,7 +344,7 @@
 
             <!-- Bottom Sub-footer -->
             <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-                <p>&copy; {{ bn_num(date('Y')) }} {{ __('Abhedya Foundation') }}. {{ __('All rights reserved.') }}</p>
+                <p>&copy; {{ bn_num(date('Y')) }} {{ $siteName }}. {{ __('All rights reserved.') }}</p>
                 <p class="text-slate-400">{{ __('Website:') }} <a href="https://abhedyafoundation.org" class="underline hover:text-white">abhedyafoundation.org</a></p>
             </div>
         </div>

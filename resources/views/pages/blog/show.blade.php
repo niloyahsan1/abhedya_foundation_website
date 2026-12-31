@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $post->display_title . ' | ' . __('Abhedya Foundation'))
+@section('title', $post->display_title . ' | ' . \App\Models\SiteSetting::get('site_name', 'Abhedya Foundation'))
 @section('meta_description', Str::limit(strip_tags($post->display_summary ?: $post->display_content), 160))
 
 @section('content')
@@ -81,10 +81,10 @@
                                 <span class="text-xs text-slate-400">{{ $rel->published_at ? bn_date($rel->published_at, 'M d, Y') : '' }}</span>
                                 <h3 class="text-lg font-bold text-slate-900 leading-snug">
                                     <a href="{{ route('blog.show', $rel->slug) }}" class="hover:text-[#2375b8] transition">
-                                        {{ __($rel->title) }}
+                                        {{ $rel->display_title }}
                                     </a>
                                 </h3>
-                                <p class="text-xs text-slate-600 line-clamp-2">{{ __($rel->summary) }}</p>
+                                <p class="text-xs text-slate-600 line-clamp-2">{{ $rel->display_summary }}</p>
                             </div>
                             <div class="pt-4 border-t border-slate-50 mt-4">
                                 <a href="{{ route('blog.show', $rel->slug) }}" class="text-xs font-bold text-[#2375b8] hover:text-[#1788bf]">{{ __('Read More') }} &rarr;</a>

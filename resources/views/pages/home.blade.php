@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Abhedya Foundation | Humanitarian Impact, Education & Relief')
+@section('title', \App\Models\SiteSetting::get('site_name', 'Abhedya Foundation') . ' | Humanitarian Impact, Education & Relief')
 
 @section('content')
 
@@ -11,7 +11,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-7 space-y-6">
                     <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
-                        {{ __('Transforming Lives with') }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-cyan-200">{{ __('Dignity, Care & Hope') }}</span>
+                        {{ $heroTitle }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-cyan-200">{{ $heroTitleHighlight }}</span>
                     </h1>
                     <p class="text-lg text-slate-300 leading-relaxed max-w-2xl">
                         {{ $heroDescription }}

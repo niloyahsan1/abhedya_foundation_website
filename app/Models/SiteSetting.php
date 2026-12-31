@@ -26,7 +26,7 @@ class SiteSetting extends Model
     protected static function booted(): void
     {
         static::saving(function ($setting) {
-            // Keys that shouldn't be auto-translated (e.g. raw emails, URLs, phone/account numbers)
+            // Keys that shouldn't be auto-translated (e.g. raw emails, URLs, phone/account numbers, numeric stats)
             $nonTranslatable = [
                 'contact_email',
                 'social_facebook',
@@ -36,6 +36,10 @@ class SiteSetting extends Model
                 'donation_bkash_number',
                 'donation_nagad_number',
                 'donation_rocket_number',
+                'stat_projects',
+                'stat_beneficiaries',
+                'stat_volunteers',
+                'stat_districts',
             ];
 
             if (in_array($setting->key, $nonTranslatable)) {
@@ -45,8 +49,17 @@ class SiteSetting extends Model
             $currentBn = trim((string) ($setting->value_bn ?? ''));
             $englishText = trim((string) ($setting->value ?? ''));
 
-            // If admin left the Bangla value empty, but provided English text, auto-translate!
-            if ($currentBn === '' && $englishText !== '') {
+            // Auto-translate if Bangla is empty OR if English value changed while Bangla was not manually edited
+            $needsTranslation = false;
+            if ($englishText !== '') {
+                if ($currentBn === '') {
+                    $needsTranslation = true;
+                } elseif ($setting->isDirty('value') && ! $setting->isDirty('value_bn')) {
+                    $needsTranslation = true;
+                }
+            }
+
+            if ($needsTranslation) {
                 $autoBn = AutoTranslationService::translate($englishText);
                 if ($autoBn) {
                     $setting->value_bn = $autoBn;
@@ -55,6 +68,11 @@ class SiteSetting extends Model
         });
 
         static::saved(function ($setting) {
+            Cache::forget("site_setting_{$setting->key}");
+            Cache::forget("site_setting_{$setting->key}_bn");
+        });
+
+        static::deleted(function ($setting) {
             Cache::forget("site_setting_{$setting->key}");
             Cache::forget("site_setting_{$setting->key}_bn");
         });

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Projects & Activities | Abhedya Foundation')
+@section('title', __('Projects & Activities') . ' | ' . \App\Models\SiteSetting::get('site_name', 'Abhedya Foundation'))
 @section('meta_description', 'Explore active and completed initiatives by Abhedya Foundation in education, rural healthcare, disaster response, and water sanitation.')
 
 @section('content')

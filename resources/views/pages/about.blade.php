@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'About Us | Abhedya Foundation')
+@section('title', __('About Us') . ' | ' . \App\Models\SiteSetting::get('site_name', 'Abhedya Foundation'))
 @section('meta_description', 'Discover the history, founding vision, leadership values, and humanitarian pillars that guide Abhedya Foundation across Bangladesh.')
 
 @section('content')
@@ -14,7 +14,7 @@
                     {{ __('About Abhedya Foundation') }}
                 </h1>
                 <p class="text-base sm:text-lg text-blue-100 leading-relaxed font-normal">
-                    {{ __('A grassroots non-profit dedicated to uplifting marginalized communities, expanding educational opportunity, and providing rapid humanitarian aid.') }}
+                    {{ $aboutBannerSubtitle }}
                 </p>
             </div>
         </div>
@@ -27,25 +27,26 @@
                 <div class="lg:col-span-7 space-y-6">
                     <span class="text-sm font-semibold text-[#2375b8] uppercase tracking-wider">{{ __('Our Foundation Story') }}</span>
                     <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 leading-tight">
-                        {{ __('Built from Compassion, Sustained by Dedicated Action') }}
+                        {{ $aboutStoryTitle }}
                     </h2>
-                    <p class="text-base text-slate-600 leading-relaxed">
-                        {{ __('Abhedya Foundation began with a small group of committed volunteers responding to severe seasonal flooding in remote riverine communities. Seeing first-hand how isolation trapped families in repeated cycles of hardship, we recognized that relief was merely the first step: lasting change requires durable educational infrastructure, preventative healthcare, and self-sustaining livelihood support.') }}
-                    </p>
-                    <p class="text-base text-slate-600 leading-relaxed">
-                        {{ __('Today, our initiatives span 14 districts across Bangladesh, touching over 35,000 lives through dedicated grassroots networks, volunteer coordinators, and community partnerships.') }}
-                    </p>
+                    <div class="space-y-4 text-base text-slate-600 leading-relaxed">
+                        {!! clean_html_content($aboutStoryBody) !!}
+                    </div>
                 </div>
                 <div class="lg:col-span-5 bg-[#f0f7fd] border border-blue-100 p-8 rounded-2xl space-y-6 shadow-sm">
                     <h3 class="text-xl font-bold text-slate-900">{{ __('Key Milestones at a Glance') }}</h3>
                     <ul class="space-y-4 text-sm text-slate-700">
                         <li class="flex items-start gap-3">
                             <div class="w-6 h-6 rounded-full bg-[#2375b8] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</div>
-                            <span><strong>{{ bn_num('48') }} {{ __('Completed & Active Projects') }}</strong> {{ __('targeting rural education, water safety, and maternal health.') }}</span>
+                            <span><strong>{{ bn_num($stats['projects']) }} {{ __('Completed & Active Projects') }}</strong> {{ __('targeting rural education, water safety, and maternal health.') }}</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <div class="w-6 h-6 rounded-full bg-[#2375b8] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</div>
-                            <span><strong>{{ bn_num('35,000+') }} {{ __('Verified Beneficiaries') }}</strong> {{ __('directly supported through transparent aid channels.') }}</span>
+                            <span><strong>{{ bn_num($stats['beneficiaries']) }} {{ __('Verified Beneficiaries') }}</strong> {{ __('directly supported through transparent aid channels.') }}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-[#2375b8] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</div>
+                            <span><strong>{{ bn_num($stats['districts']) }} {{ __('Districts Reached') }}</strong> {{ __('across Bangladesh with grassroots volunteer networks.') }}</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <div class="w-6 h-6 rounded-full bg-[#2375b8] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</div>
@@ -100,7 +101,7 @@
                         </div>
                         <h3 class="text-xl font-bold text-slate-900">{{ __('Core Values') }}</h3>
                         <p class="text-sm text-slate-600 leading-relaxed">
-                            {{ __('Integrity, rigorous transparency, respect for human dignity, gender inclusion, and unwavering community ownership in every project we undertake.') }}
+                            {{ $coreValues }}
                         </p>
                     </div>
                 </div>
@@ -144,9 +145,9 @@
     <!-- Call to Action Banner -->
     <section class="py-16 bg-gradient-to-br from-[#1771bf] via-[#1565a8] to-[#0c243c] text-white">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-            <h2 class="text-2xl sm:text-3xl font-bold text-white">{{ __('Partner with Abhedya Foundation') }}</h2>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">{{ $aboutCtaTitle }}</h2>
             <p class="text-blue-100 max-w-2xl mx-auto text-base">
-                {{ __('Whether you want to sponsor an educational project, volunteer your professional skills, or support emergency relief, your involvement creates lasting change.') }}
+                {{ $aboutCtaDescription }}
             </p>
             <div class="pt-2 flex justify-center gap-4">
                 <a href="{{ route('donate') }}" class="px-7 py-3 rounded-xl font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-lg shadow-orange-500/25 transition">

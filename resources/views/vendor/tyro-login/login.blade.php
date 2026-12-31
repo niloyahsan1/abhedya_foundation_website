@@ -7,13 +7,14 @@
         || request()->boolean('admin') 
         || request()->is('admin/*')
     );
+    $memberSiteName = \App\Models\SiteSetting::get('site_name', 'Abhedya Foundation');
 @endphp
 @extends($isAdminPortal ? 'tyro-login::layouts.auth' : 'layouts.app')
 
 @if($isAdminPortal)
 @section('title', 'Admin Portal | ' . config('app.name', 'Abhedya Foundation'))
 @else
-@section('title', (app()->getLocale() === 'bn' ? 'সদস্য লগইন' : 'Member Sign In') . ' | ' . (app()->getLocale() === 'bn' ? 'অভেদ্য ফাউন্ডেশন' : 'Abhedya Foundation'))
+@section('title', (app()->getLocale() === 'bn' ? 'সদস্য লগইন' : 'Member Sign In') . ' | ' . $memberSiteName)
 @section('meta_description', (app()->getLocale() === 'bn' ? 'আপনার অভেদ্য ফাউন্ডেশন অ্যাকাউন্টে প্রবেশ করতে লগইন করুন।' : 'Sign in to access your Abhedya Foundation member account.'))
 @endif
 
@@ -165,10 +166,10 @@
         
         <!-- Brand Header -->
         <div class="site-login-header">
-            <a href="{{ route('home') }}" class="site-login-logo-link" title="{{ app()->getLocale() === 'bn' ? 'অভেদ্য ফাউন্ডেশন' : 'Abhedya Foundation' }}">
-                <img src="{{ asset('images/website_logo.png') }}" alt="Abhedya Foundation" class="site-login-logo" />
+            <a href="{{ route('home') }}" class="site-login-logo-link" title="{{ $memberSiteName }}">
+                <img src="{{ asset('images/website_logo.png') }}" alt="{{ $memberSiteName }}" class="site-login-logo" />
             </a>
-            <h1 class="site-login-title">{{ app()->getLocale() === 'bn' ? 'অভেদ্য ফাউন্ডেশন' : 'Abhedya Foundation' }}</h1>
+            <h1 class="site-login-title">{{ $memberSiteName }}</h1>
             <p class="site-login-subtitle">{{ app()->getLocale() === 'bn' ? 'সদস্য লগইন' : 'Member Sign In' }}</p>
         </div>
 

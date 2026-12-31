@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $campaign->display_title . ' | ' . __('Abhedya Foundation'))
+@section('title', $campaign->display_title . ' | ' . \App\Models\SiteSetting::get('site_name', 'Abhedya Foundation'))
 @section('meta_description', Str::limit(strip_tags($campaign->display_short_description ?: $campaign->display_description), 160))
 
 @section('content')

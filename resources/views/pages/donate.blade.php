@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Make a Donation | Abhedya Foundation')
+@section('title', __('Make a Donation') . ' | ' . \App\Models\SiteSetting::get('site_name', 'Abhedya Foundation'))
 @section('meta_description', 'Instructions and secure verification submission for contributing via bKash, Nagad, Rocket, or direct Bank Transfer to Abhedya Foundation.')
 
 @section('content')
@@ -155,7 +155,7 @@
                 <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm sticky top-28">
                     <h2 class="text-xl font-bold text-slate-900 mb-1.5">{{ __('Submit Donation Details') }}</h2>
                     <p class="text-sm text-slate-500 mb-5 leading-relaxed font-normal">
-                        {{ __($donationInfo['guidelines']) }}
+                        {{ $donationInfo['guidelines'] }}
                     </p>
 
                     @if ($errors->any())
@@ -186,7 +186,7 @@
                                 <option value="">{{ __('General Foundation Fund (Where Needed Most)') }}</option>
                                 @foreach($activeCampaigns as $c)
                                     <option value="{{ $c->id }}" {{ (old('campaign_id') == $c->id || (isset($selectedCampaign) && $selectedCampaign->id == $c->id)) ? 'selected' : '' }}>
-                                        {{ __($c->title) }}
+                                        {{ $c->display_title }}
                                     </option>
                                 @endforeach
                             </select>

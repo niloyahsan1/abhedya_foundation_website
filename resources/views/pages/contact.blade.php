@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Contact Us | Abhedya Foundation')
+@section('title', __('Contact Us') . ' | ' . \App\Models\SiteSetting::get('site_name', 'Abhedya Foundation'))
 @section('meta_description', 'Connect with the leadership and program team at Abhedya Foundation. Reach us via email, phone, or our secure contact form.')
 
 @section('content')
@@ -46,7 +46,7 @@
                                 </div>
                                 <div>
                                     <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500">{{ __('Head Office') }}</span>
-                                    <span class="text-sm text-slate-700 font-normal">{{ __($contactInfo['address']) }}</span>
+                                    <span class="text-sm text-slate-700 font-normal">{{ $contactInfo['address'] }}</span>
                                 </div>
                             </div>
 
@@ -71,20 +71,33 @@
                             </div>
                         </div>
 
+                        @if(!empty($contactInfo['facebook']) || !empty($contactInfo['twitter']) || !empty($contactInfo['linkedin']) || !empty($contactInfo['youtube']))
                         <div class="pt-4 border-t border-slate-100">
                             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-3">{{ __('Connect on Social Media') }}</span>
                             <div class="flex items-center gap-3">
+                                @if(!empty($contactInfo['facebook']))
                                 <a href="{{ $contactInfo['facebook'] }}" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-[#3B5998] hover:text-white flex items-center justify-center text-slate-700 transition" aria-label="Facebook">
                                     <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
                                 </a>
+                                @endif
+                                @if(!empty($contactInfo['twitter']))
                                 <a href="{{ $contactInfo['twitter'] }}" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-[#55ACEE] hover:text-white flex items-center justify-center text-slate-700 transition" aria-label="Twitter">
                                     <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                                 </a>
+                                @endif
+                                @if(!empty($contactInfo['linkedin']))
                                 <a href="{{ $contactInfo['linkedin'] }}" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-[#007bb5] hover:text-white flex items-center justify-center text-slate-700 transition" aria-label="LinkedIn">
                                     <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.59 1.59 0 1 0 0 3.18 1.59 1.59 0 0 0 0-3.18z"/></svg>
                                 </a>
+                                @endif
+                                @if(!empty($contactInfo['youtube']))
+                                <a href="{{ $contactInfo['youtube'] }}" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-[#FF0000] hover:text-white flex items-center justify-center text-slate-700 transition" aria-label="YouTube">
+                                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                </a>
+                                @endif
                             </div>
                         </div>
+                        @endif
                     </div>
                 </div>
 
