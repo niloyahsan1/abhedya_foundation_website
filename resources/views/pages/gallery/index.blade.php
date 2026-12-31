@@ -11,10 +11,10 @@
             <div class="max-w-3xl space-y-4">
                 <span class="text-sm font-semibold text-sky-300 uppercase tracking-wider block">{{ __('Visual Field Reports') }}</span>
                 <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                    {{ __('Photo Gallery') }}
+                    {{ \App\Models\SiteSetting::get('gallery_banner_title', 'Photo Gallery') }}
                 </h1>
                 <p class="text-base sm:text-lg text-blue-100 leading-relaxed font-normal">
-                    {{ __('Witness authentic moments of courage, education, and humanitarian relief across Bangladesh.') }}
+                    {{ \App\Models\SiteSetting::get('gallery_banner_subtitle', 'Witness authentic moments of courage, education, and humanitarian relief across Bangladesh.') }}
                 </p>
             </div>
         </div>

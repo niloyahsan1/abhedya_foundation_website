@@ -11,7 +11,7 @@
             <div class="max-w-3xl space-y-4">
                 <span class="text-sm font-semibold text-sky-300 uppercase tracking-wider">{{ __('Who We Are') }}</span>
                 <h1 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
-                    {{ __('About Abhedya Foundation') }}
+                    {{ $aboutBannerTitle }}
                 </h1>
                 <p class="text-base sm:text-lg text-blue-100 leading-relaxed font-normal">
                     {{ $aboutBannerSubtitle }}
@@ -114,30 +114,27 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
                 <span class="text-sm font-semibold text-[#2375b8] uppercase tracking-wider block">{{ __('Our Strategic Focus') }}</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">{{ __('Key Pillars of Action') }}</h2>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">{{ $aboutPillarsTitle }}</h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="interactive-card p-6 rounded-2xl bg-gradient-to-b from-white to-[#f0f7fd]/40 border border-slate-200/80 space-y-3 shadow-sm cursor-default">
-                    <span class="text-3xl block transition-transform group-hover:scale-125">📚</span>
-                    <h3 class="font-bold text-slate-900">{{ __('Education & Digital Literacy') }}</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">{{ __('Modernizing rural classrooms, solar power integration, and merit-based secondary scholarships.') }}</p>
-                </div>
-                <div class="interactive-card p-6 rounded-2xl bg-gradient-to-b from-white to-[#f0f7fd]/40 border border-slate-200/80 space-y-3 shadow-sm cursor-default">
-                    <span class="text-3xl block transition-transform group-hover:scale-125">🩺</span>
-                    <h3 class="font-bold text-slate-900">{{ __('Healthcare & Hygiene') }}</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">{{ __('Mobile diagnostic camps, free doctor visits, maternal healthcare counseling, and clean drinking water tubewells.') }}</p>
-                </div>
-                <div class="interactive-card p-6 rounded-2xl bg-gradient-to-b from-white to-[#f0f7fd]/40 border border-slate-200/80 space-y-3 shadow-sm cursor-default">
-                    <span class="text-3xl block transition-transform group-hover:scale-125">🌊</span>
-                    <h3 class="font-bold text-slate-900">{{ __('Disaster & Winter Relief') }}</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">{{ __('Rapid emergency distribution of dry rations, water purifiers, shelter kits, and winter thermal clothing.') }}</p>
-                </div>
-                <div class="interactive-card p-6 rounded-2xl bg-gradient-to-b from-white to-[#f0f7fd]/40 border border-slate-200/80 space-y-3 shadow-sm cursor-default">
-                    <span class="text-3xl block transition-transform group-hover:scale-125">🧵</span>
-                    <h3 class="font-bold text-slate-900">{{ __('Livelihood & Skills') }}</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">{{ __('Tailoring and vocational trade boot camps equipping widows and low-income families with tools to earn independently.') }}</p>
-                </div>
+                @foreach($aboutPillars as $pillar)
+                    @if(!empty(trim((string) ($pillar['text'] ?? ''))))
+                        @php
+                            $pillarText = trim((string) $pillar['text']);
+                            $pillarParts = preg_split('/\s*(?:—|\|)\s*/u', $pillarText, 2);
+                        @endphp
+                        <div class="interactive-card p-6 rounded-2xl bg-gradient-to-b from-white to-[#f0f7fd]/40 border border-slate-200/80 space-y-3 shadow-sm cursor-default">
+                            <span class="text-3xl block transition-transform group-hover:scale-125">{{ $pillar['icon'] }}</span>
+                            @if(count($pillarParts) === 2)
+                                <h3 class="font-bold text-slate-900">{{ $pillarParts[0] }}</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">{{ $pillarParts[1] }}</p>
+                            @else
+                                <p class="text-sm text-slate-600 leading-relaxed">{{ $pillarText }}</p>
+                            @endif
+                        </div>
+                    @endif
+                @endforeach
             </div>
         </div>
     </section>

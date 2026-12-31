@@ -11,10 +11,10 @@
             <div class="max-w-3xl space-y-4">
                 <span class="text-sm font-semibold text-sky-300 uppercase tracking-wider block">{{ __('Stories & Reports') }}</span>
                 <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                    {{ __('News & Foundation Updates') }}
+                    {{ \App\Models\SiteSetting::get('blog_banner_title', 'News & Foundation Updates') }}
                 </h1>
                 <p class="text-base sm:text-lg text-blue-100 leading-relaxed font-normal">
-                    {{ __('Insights from the ground: how your support creates lasting educational and humanitarian impact across Bangladesh.') }}
+                    {{ \App\Models\SiteSetting::get('blog_banner_subtitle', 'Insights from the ground: how your support creates lasting educational and humanitarian impact across Bangladesh.') }}
                 </p>
             </div>
         </div>

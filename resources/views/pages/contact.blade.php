@@ -11,10 +11,10 @@
             <div class="max-w-3xl space-y-4">
                 <span class="text-sm font-semibold text-sky-300 uppercase tracking-wider">{{ __('Get In Touch') }}</span>
                 <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                    {{ __('Contact Abhedya Foundation') }}
+                    {{ \App\Models\SiteSetting::get('contact_banner_title', 'Contact Abhedya Foundation') }}
                 </h1>
                 <p class="text-base sm:text-lg text-blue-100 leading-relaxed font-normal">
-                    {{ __('Have questions regarding our ongoing campaigns, volunteer partnerships, or organizational donations? Our team is ready to assist you.') }}
+                    {{ \App\Models\SiteSetting::get('contact_banner_subtitle', 'Have questions regarding our ongoing campaigns, volunteer partnerships, or organizational donations? Our team is ready to assist you.') }}
                 </p>
             </div>
         </div>

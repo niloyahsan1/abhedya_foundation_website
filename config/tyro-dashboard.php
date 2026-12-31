@@ -445,6 +445,7 @@ return [
                         'general' => 'General & Branding',
                         'home' => 'Home Page',
                         'about' => 'About Page',
+                        'banners' => 'Page Banners',
                         'contact' => 'Contact Info',
                         'donation' => 'Donation Instructions',
                         'social' => 'Social Media',

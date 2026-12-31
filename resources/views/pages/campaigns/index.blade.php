@@ -11,10 +11,10 @@
             <div class="max-w-3xl space-y-4">
                 <span class="text-sm font-semibold text-sky-300 uppercase tracking-wider block">{{ __('Transparent Humanitarian Giving') }}</span>
                 <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                    {{ __('Fundraising Campaigns') }}
+                    {{ \App\Models\SiteSetting::get('campaigns_banner_title', 'Fundraising Campaigns') }}
                 </h1>
                 <p class="text-base sm:text-lg text-blue-100 leading-relaxed font-normal">
-                    {{ __('100% verified donation accounting. Track real-time verified fundraising progress directly tied to field operations and emergency responses.') }}
+                    {{ \App\Models\SiteSetting::get('campaigns_banner_subtitle', '100% verified donation accounting. Track real-time verified fundraising progress directly tied to field operations and emergency responses.') }}
                 </p>
             </div>
         </div>

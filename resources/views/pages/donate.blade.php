@@ -11,10 +11,10 @@
             <div class="max-w-3xl space-y-4">
                 <span class="text-sm font-semibold text-amber-300 uppercase tracking-wider block">{{ __('Support Our Mission') }}</span>
                 <h1 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
-                    {{ __('Donate to Abhedya Foundation') }}
+                    {{ \App\Models\SiteSetting::get('donate_banner_title', 'Donate to Abhedya Foundation') }}
                 </h1>
                 <p class="text-base sm:text-lg text-blue-100 leading-relaxed font-normal">
-                    {{ __('Transparent, accountable humanitarian aid. Every contribution empowers rural education, delivers life-saving flood relief, and sustains emergency healthcare.') }}
+                    {{ \App\Models\SiteSetting::get('donate_banner_subtitle', 'Transparent, accountable humanitarian aid. Every contribution empowers rural education, delivers life-saving flood relief, and sustains emergency healthcare.') }}
                 </p>
             </div>
         </div>
@@ -73,13 +73,13 @@
                                 <span>{{ bn_num($donationInfo['bkash']) }}</span>
                             </div>
 
+                            @if(!empty($donationInfo['bkash_steps']))
                             <ol class="text-sm text-slate-600 space-y-1.5 list-decimal pl-5 leading-relaxed font-normal">
-                                <li>{{ __('Open your bKash App or dial *247#.') }}</li>
-                                <li>{{ __('Select Send Money or Make Payment.') }}</li>
-                                <li>{{ __('Enter the foundation number above and your contribution amount.') }}</li>
-                                <li>{{ __('Use your name or campaign name as the Reference.') }}</li>
-                                <li>{{ __('Save the Transaction ID (TrxID) from the confirmation SMS to complete the report form below.') }}</li>
+                                @foreach($donationInfo['bkash_steps'] as $step)
+                                    <li>{{ $step }}</li>
+                                @endforeach
                             </ol>
+                            @endif
                         </div>
 
                         <!-- Nagad -->
@@ -101,12 +101,13 @@
                                 <span>{{ bn_num($donationInfo['nagad']) }}</span>
                             </div>
 
+                            @if(!empty($donationInfo['nagad_steps']))
                             <ol class="text-sm text-slate-600 space-y-1.5 list-decimal pl-5 leading-relaxed font-normal">
-                                <li>{{ __('Open your Nagad App or dial *167#.') }}</li>
-                                <li>{{ __('Select Send Money.') }}</li>
-                                <li>{{ __('Enter the number above and your amount.') }}</li>
-                                <li>{{ __('Save the generated Transaction ID for the verification form.') }}</li>
+                                @foreach($donationInfo['nagad_steps'] as $step)
+                                    <li>{{ $step }}</li>
+                                @endforeach
                             </ol>
+                            @endif
                         </div>
 
                         <!-- Rocket -->
@@ -127,6 +128,14 @@
                             <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 font-mono text-base font-semibold text-slate-800">
                                 <span>{{ bn_num($donationInfo['rocket']) }}</span>
                             </div>
+
+                            @if(!empty($donationInfo['rocket_steps']))
+                            <ol class="text-sm text-slate-600 space-y-1.5 list-decimal pl-5 leading-relaxed font-normal">
+                                @foreach($donationInfo['rocket_steps'] as $step)
+                                    <li>{{ $step }}</li>
+                                @endforeach
+                            </ol>
+                            @endif
                         </div>
 
                         <!-- Bank Transfer -->

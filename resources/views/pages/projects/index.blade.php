@@ -11,10 +11,10 @@
             <div class="max-w-3xl space-y-4">
                 <span class="text-sm font-semibold text-sky-300 uppercase tracking-wider block">{{ __('Our Direct Impact') }}</span>
                 <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                    {{ __('Projects & Activities') }}
+                    {{ \App\Models\SiteSetting::get('projects_banner_title', 'Projects & Activities') }}
                 </h1>
                 <p class="text-base sm:text-lg text-blue-100 leading-relaxed font-normal">
-                    {{ __('Explore our ground initiatives designed to create sustainable, long-term impact across vulnerable and remote rural areas.') }}
+                    {{ \App\Models\SiteSetting::get('projects_banner_subtitle', 'Explore our ground initiatives designed to create sustainable, long-term impact across vulnerable and remote rural areas.') }}
                 </p>
             </div>
         </div>

@@ -8,6 +8,12 @@
         || request()->is('admin/*')
     );
     $memberSiteName = \App\Models\SiteSetting::get('site_name', 'Abhedya Foundation');
+    $memberSiteLogoRaw = trim((string) \App\Models\SiteSetting::get('site_logo', '/images/website_logo.png'));
+    $memberSiteLogo = $memberSiteLogoRaw === ''
+        ? asset('images/website_logo.png')
+        : ((str_starts_with($memberSiteLogoRaw, 'http://') || str_starts_with($memberSiteLogoRaw, 'https://') || str_starts_with($memberSiteLogoRaw, '/'))
+            ? $memberSiteLogoRaw
+            : \Illuminate\Support\Facades\Storage::url($memberSiteLogoRaw));
 @endphp
 @extends($isAdminPortal ? 'tyro-login::layouts.auth' : 'layouts.app')
 
@@ -167,7 +173,7 @@
         <!-- Brand Header -->
         <div class="site-login-header">
             <a href="{{ route('home') }}" class="site-login-logo-link" title="{{ $memberSiteName }}">
-                <img src="{{ asset('images/website_logo.png') }}" alt="{{ $memberSiteName }}" class="site-login-logo" />
+                <img src="{{ $memberSiteLogo }}" alt="{{ $memberSiteName }}" class="site-login-logo" />
             </a>
             <h1 class="site-login-title">{{ $memberSiteName }}</h1>
             <p class="site-login-subtitle">{{ app()->getLocale() === 'bn' ? 'সদস্য লগইন' : 'Member Sign In' }}</p>

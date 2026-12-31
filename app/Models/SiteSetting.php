@@ -26,8 +26,11 @@ class SiteSetting extends Model
     protected static function booted(): void
     {
         static::saving(function ($setting) {
-            // Keys that shouldn't be auto-translated (e.g. raw emails, URLs, phone/account numbers, numeric stats)
+            // Keys that shouldn't be auto-translated (e.g. raw emails, URLs, paths, phone/account numbers, numeric stats)
             $nonTranslatable = [
+                'site_logo',
+                'footer_logo',
+                'footer_website_url',
                 'contact_email',
                 'social_facebook',
                 'social_twitter',

@@ -29,10 +29,24 @@ class DonationController extends Controller
             ->orderBy('title')
             ->get();
 
+        $parseSteps = static function (?string $raw): array {
+            if (empty($raw)) {
+                return [];
+            }
+
+            return array_values(array_filter(
+                array_map('trim', preg_split('/\r\n|\r|\n/', $raw)),
+                static fn (string $line): bool => $line !== ''
+            ));
+        };
+
         $donationInfo = [
             'bkash' => SiteSetting::get('donation_bkash_number', '01518913960'),
+            'bkash_steps' => $parseSteps(SiteSetting::get('donation_bkash_steps', "Open your bKash App or dial *247#.\nSelect Send Money or Make Payment.\nEnter the foundation number above and your contribution amount.\nUse your name or campaign name as the Reference.\nSave the Transaction ID (TrxID) from the confirmation SMS to complete the report form below.")),
             'nagad' => SiteSetting::get('donation_nagad_number', '01518913960'),
+            'nagad_steps' => $parseSteps(SiteSetting::get('donation_nagad_steps', "Open your Nagad App or dial *167#.\nSelect Send Money.\nEnter the number above and your amount.\nSave the generated Transaction ID for the verification form.")),
             'rocket' => SiteSetting::get('donation_rocket_number', '01518913960'),
+            'rocket_steps' => $parseSteps(SiteSetting::get('donation_rocket_steps', '')),
             'bank' => SiteSetting::get('donation_bank_details', "Bank Name: BRAC Bank PLC\nAccount Name: ABHEDYA FOUNDATION\nAccount No: 1054859470001\nBranch: MOHAKHALI BRANCH\nRouting No: 060261384"),
             'guidelines' => SiteSetting::get('donation_guidelines', 'Please note down your transaction ID after transferring your contribution and fill out the form below.'),
         ];

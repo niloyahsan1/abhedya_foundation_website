@@ -4,6 +4,20 @@
     $siteNamePrimary = $siteNameParts[0] ?? $siteName;
     $siteNameSecondary = $siteNameParts[1] ?? '';
     $footerAbout = \App\Models\SiteSetting::get('footer_about', 'A non-profit foundation dedicated to education, healthcare, disaster response, and community resilience in Bangladesh. Building long-term human dignity through sustainable action.');
+    $resolveLogo = static function (?string $path, string $fallback): string {
+        $path = trim((string) $path);
+        if ($path === '') {
+            return asset($fallback);
+        }
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '/')) {
+            return $path;
+        }
+        return \Illuminate\Support\Facades\Storage::url($path);
+    };
+    $siteLogo = $resolveLogo(\App\Models\SiteSetting::get('site_logo', '/images/website_logo.png'), 'images/website_logo.png');
+    $footerLogo = $resolveLogo(\App\Models\SiteSetting::get('footer_logo', '/images/footer.png'), 'images/footer.png');
+    $footerWebsiteUrl = trim((string) \App\Models\SiteSetting::get('footer_website_url', 'https://abhedyafoundation.org'));
+    $footerWebsiteLabel = preg_replace('#^https?://#i', '', rtrim($footerWebsiteUrl, '/'));
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -61,7 +75,7 @@
             <div class="flex items-center justify-between h-18 sm:h-20 gap-2 xl:gap-4 flex-nowrap">
                 <!-- Brand Logo -->
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-                    <img src="{{ asset('images/website_logo.png') }}" alt="{{ $siteName }} Logo" class="h-9 sm:h-11 w-auto object-contain group-hover:scale-105 transition" />
+                    <img src="{{ $siteLogo }}" alt="{{ $siteName }} Logo" class="h-9 sm:h-11 w-auto object-contain group-hover:scale-105 transition" />
                     <div>
                         <span class="text-base sm:text-xl font-bold text-slate-900 tracking-tight uppercase block leading-tight">{{ $siteNamePrimary }}</span>
                         @if($siteNameSecondary !== '')
@@ -264,7 +278,7 @@
                 <!-- Col 1: About & Identity -->
                 <div class="lg:col-span-2 space-y-4">
                     <div class="flex items-center gap-3">
-                        <img src="{{ asset('images/footer.png') }}" alt="{{ $siteName }} Logo" class="h-16 w-auto object-contain" />
+                        <img src="{{ $footerLogo }}" alt="{{ $siteName }} Logo" class="h-16 w-auto object-contain" />
                         <span class="text-xl font-bold text-white tracking-tight uppercase">{{ $siteName }}</span>
                     </div>
                     <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
@@ -345,7 +359,9 @@
             <!-- Bottom Sub-footer -->
             <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
                 <p>&copy; {{ bn_num(date('Y')) }} {{ $siteName }}. {{ __('All rights reserved.') }}</p>
-                <p class="text-slate-400">{{ __('Website:') }} <a href="https://abhedyafoundation.org" class="underline hover:text-white">abhedyafoundation.org</a></p>
+                @if($footerWebsiteUrl !== '')
+                    <p class="text-slate-400">{{ __('Website:') }} <a href="{{ $footerWebsiteUrl }}" class="underline hover:text-white">{{ $footerWebsiteLabel }}</a></p>
+                @endif
             </div>
         </div>
     </footer>
