@@ -34,24 +34,24 @@
                     </div>
                 </div>
                 <div class="lg:col-span-5 bg-[#f0f7fd] border border-blue-100 p-8 rounded-2xl space-y-6 shadow-sm">
-                    <h3 class="text-xl font-bold text-slate-900">{{ __('Key Milestones at a Glance') }}</h3>
+                    <h3 class="text-xl font-bold text-slate-900">{{ $aboutMilestonesTitle }}</h3>
                     <ul class="space-y-4 text-sm text-slate-700">
-                        <li class="flex items-start gap-3">
-                            <div class="w-6 h-6 rounded-full bg-[#2375b8] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</div>
-                            <span><strong>{{ bn_num($stats['projects']) }} {{ __('Completed & Active Projects') }}</strong> {{ __('targeting rural education, water safety, and maternal health.') }}</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <div class="w-6 h-6 rounded-full bg-[#2375b8] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</div>
-                            <span><strong>{{ bn_num($stats['beneficiaries']) }} {{ __('Verified Beneficiaries') }}</strong> {{ __('directly supported through transparent aid channels.') }}</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <div class="w-6 h-6 rounded-full bg-[#2375b8] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</div>
-                            <span><strong>{{ bn_num($stats['districts']) }} {{ __('Districts Reached') }}</strong> {{ __('across Bangladesh with grassroots volunteer networks.') }}</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <div class="w-6 h-6 rounded-full bg-[#2375b8] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</div>
-                            <span><strong>{{ bn_num('100%') }} {{ __('Accountable Record-keeping') }}</strong> {{ __('with verified receipts and field audit logs.') }}</span>
-                        </li>
+                        @foreach($aboutMilestones as $milestone)
+                            @if(!empty(trim((string) $milestone)))
+                                @php
+                                    $milestoneText = bn_num(trim((string) $milestone));
+                                    $parts = preg_split('/\s*(?:—|\|)\s*/u', $milestoneText, 2);
+                                @endphp
+                                <li class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-full bg-[#2375b8] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</div>
+                                    @if(count($parts) === 2)
+                                        <span><strong>{{ $parts[0] }}</strong> {{ $parts[1] }}</span>
+                                    @else
+                                        <span>{{ $milestoneText }}</span>
+                                    @endif
+                                </li>
+                            @endif
+                        @endforeach
                     </ul>
                 </div>
             </div>
