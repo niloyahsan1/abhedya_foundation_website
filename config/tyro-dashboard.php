@@ -369,7 +369,6 @@ return [
             'title_singular' => 'Gallery Album',
             'roles' => ['admin', 'super-admin', 'editor'],
             'fields' => [
-                'cover_image' => ['type' => 'file', 'label' => 'Cover Image', 'display_image' => true, 'display_image_position' => 'top', 'rules' => 'nullable|image|max:10240'],
                 'title' => ['type' => 'text', 'label' => 'Album Title (English)', 'rules' => 'required|max:255', 'searchable' => true],
                 'title_bn' => ['type' => 'text', 'label' => 'Album Title (বাংলা - Optional)', 'rules' => 'nullable|max:255', 'hide_in_index' => true],
                 'slug' => ['type' => 'text', 'label' => 'Slug', 'rules' => 'required|max:255', 'hide_in_index' => true],
