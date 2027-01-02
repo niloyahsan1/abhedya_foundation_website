@@ -12,6 +12,81 @@ use Illuminate\Support\Str;
 class ResourceController extends BaseResourceController
 {
     /**
+     * Handle storing a resource, supporting multi-file image uploads (e.g. gallery images).
+     */
+    public function store(Request $request, $resource)
+    {
+        $config = $this->getResourceConfig($resource);
+
+        if (! $this->hasAccess($config)) {
+            abort(403, 'You do not have permission to view this resource.');
+        }
+
+        if ($this->isReadonly($config)) {
+            abort(403, 'This resource is read-only for your role.');
+        }
+
+        $multiFileField = null;
+        foreach ($config['fields'] as $field => $fieldConfig) {
+            if (($fieldConfig['type'] ?? '') === 'file' && ($fieldConfig['multiple'] ?? false)) {
+                $multiFileField = $field;
+                break;
+            }
+        }
+
+        if (! $multiFileField) {
+            return parent::store($request, $resource);
+        }
+
+        $rules = [];
+        foreach ($config['fields'] as $field => $fieldConfig) {
+            if ($field === $multiFileField) {
+                $rules[$field] = 'required|array|min:1';
+                $rules[$field . '.*'] = 'required|image|max:10240';
+            } elseif (isset($fieldConfig['rules'])) {
+                $rules[$field] = $fieldConfig['rules'];
+            }
+        }
+
+        $validated = $request->validate($rules);
+
+        $data = $request->only(array_keys($config['fields']));
+        $data = array_merge($data, $validated);
+        unset($data[$multiFileField]);
+
+        foreach ($config['fields'] as $field => $fieldConfig) {
+            if (($fieldConfig['type'] ?? '') === 'boolean' && ! isset($data[$field])) {
+                $data[$field] = false;
+            }
+        }
+
+        $hasOrderField = array_key_exists('order', $config['fields']);
+        $baseOrder = 0;
+        if ($hasOrderField) {
+            $baseOrder = (int) ($data['order'] ?? 0);
+        }
+
+        $modelClass = $config['model'];
+        $uploadDisk = $config['upload_disk'] ?? config('tyro-dashboard.uploads.disk', 'public');
+        $uploadDirectory = $config['upload_directory'] ?? config('tyro-dashboard.uploads.directory', 'uploads');
+
+        $files = $request->file($multiFileField, []);
+        $count = 0;
+        foreach ($files as $index => $file) {
+            $recordData = $data;
+            $recordData[$multiFileField] = $file->store($uploadDirectory, $uploadDisk);
+            if ($hasOrderField) {
+                $recordData['order'] = $baseOrder + $index;
+            }
+            $modelClass::create($recordData);
+            $count++;
+        }
+
+        return redirect()->route(DashboardRoute::name('resources.index'), $resource)
+            ->with('success', $count . ' ' . ($count === 1 ? 'image' : 'images') . ' uploaded successfully.');
+    }
+
+    /**
      * Handle updating a resource, supporting explicit image/file removal
      * and preventing duplicate storage path issues.
      */
@@ -94,6 +169,10 @@ class ResourceController extends BaseResourceController
                     }
                 }
             }
+        }
+
+        if (array_key_exists('order', $data) && ($data['order'] === null || $data['order'] === '')) {
+            $data['order'] = 0;
         }
 
         // Handle file uploads & removals

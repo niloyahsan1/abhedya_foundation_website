@@ -40,6 +40,7 @@ class PageController extends Controller
 
         $galleryPreview = GalleryImage::query()
             ->published()
+            ->with('album')
             ->latest()
             ->take(6)
             ->get();

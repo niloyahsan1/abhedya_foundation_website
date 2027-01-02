@@ -210,10 +210,11 @@
 
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                 @foreach($galleryPreview as $img)
+                    @php $imgTitle = $img->display_title ?: ($img->album?->display_title ?: __('Field Documentation')); @endphp
                     <div class="group relative aspect-square rounded-xl overflow-hidden bg-slate-800">
-                        <img src="{{ $img->image }}" alt="{{ $img->display_title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <img src="{{ $img->image }}" alt="{{ $imgTitle }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                         <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition p-3 flex items-end">
-                            <span class="text-xs text-white line-clamp-2 leading-tight">{{ $img->display_title }}</span>
+                            <span class="text-xs text-white line-clamp-2 leading-tight">{{ $imgTitle }}</span>
                         </div>
                     </div>
                 @endforeach
